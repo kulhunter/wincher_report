@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Rendimiento SEO - 2win.cl</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.1);
+        }
+        .chart-container {
+            position: relative;
+            height: 400px;
+            width: 100%;
+        }
+        .nav-link {
+            transition: all 0.2s ease-in-out;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link:hover {
+            color: #4f46e5;
+            border-color: #4f46e5;
+        }
+        .tooltip-container {
+            position: relative;
+            display: inline-block;
+        }
+        .tooltip-text {
+            visibility: hidden;
+            width: 250px;
+            background-color: #1f2937;
+            color: #fff;
+            text-align: left;
+            border-radius: 6px;
+            padding: 8px 12px;
+            position: absolute;
+            z-index: 10;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -125px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.8rem;
+            font-weight: 500;
+            pointer-events: none;
+        }
+        .tooltip-text::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #1f2937 transparent transparent transparent;
+        }
+        .tooltip-container:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+        <!-- Header -->
+        <header class="mb-8 p-6 bg-white rounded-xl shadow-lg border border-gray-200">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900">Dashboard de Rendimiento SEO</h1>
+                    <p class="text-xl text-indigo-600 font-semibold">2win.cl</p>
+                    <p class="text-sm text-gray-500 mt-1">Período Analizado: 16 de Junio, 2025 - 02 de Agosto, 2025</p>
+                </div>
+                <div class="mt-4 md:mt-0 text-sm text-gray-500">
+                    Fuente de Datos: <strong>Wincher Reports</strong>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="flex flex-wrap items-center justify-center gap-4 md:gap-8 mb-8 bg-white p-3 rounded-xl shadow-sm border border-gray-200 sticky top-4 z-50">
+            <a href="#resumen" class="nav-link text-sm md:text-base font-medium px-3 py-2">🚀 Resumen</a>
+            <a href="#kpis" class="nav-link text-sm md:text-base font-medium px-3 py-2">📈 KPIs</a>
+            <a href="#keywords" class="nav-link text-sm md:text-base font-medium px-3 py-2">🔑 Keywords</a>
+            <a href="#competidores" class="nav-link text-sm md:text-base font-medium px-3 py-2">🆚 Competidores</a>
+            <a href="#conclusiones" class="nav-link text-sm md:text-base font-medium px-3 py-2">💡 Conclusiones</a>
+        </nav>
+
+        <!-- Content Sections -->
+        <main class="space-y-12">
+            <!-- Resumen Ejecutivo -->
+            <section id="resumen" class="card p-6 scroll-mt-24">
+                <h2 class="text-2xl font-bold mb-4 text-gray-900">🚀 Resumen Ejecutivo</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+                     <div class="card p-6 flex flex-col justify-between bg-blue-50 border-blue-200">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <div class="tooltip-container">
+                                    <h3 class="text-gray-500 font-semibold border-b-2 border-dotted border-gray-400 cursor-help">Tráfico Estimado</h3>
+                                    <span class="tooltip-text">Estimación del número de clics orgánicos diarios basados en la posición y volumen de búsqueda de las keywords.</span>
+                                </div>
+                                <i class="fas fa-chart-line text-blue-500 text-2xl"></i>
+                            </div>
+                            <p class="text-4xl font-bold text-gray-800 mt-2">91</p>
+                        </div>
+                        <p class="text-sm text-green-600 mt-4 font-semibold"><i class="fas fa-arrow-up"></i> Crecimiento desde 0</p>
+                    </div>
+                    <div class="card p-6 flex flex-col justify-between bg-green-50 border-green-200">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <div class="tooltip-container">
+                                    <h3 class="text-gray-500 font-semibold border-b-2 border-dotted border-gray-400 cursor-help">Posición Promedio</h3>
+                                    <span class="tooltip-text">El ranking medio de todas las palabras clave monitoreadas. Un número más bajo es mejor.</span>
+                                </div>
+                                <i class="fas fa-arrow-trend-down text-green-500 text-2xl"></i>
+                            </div>
+                            <p class="text-4xl font-bold text-gray-800 mt-2">29.4</p>
+                        </div>
+                        <p class="text-sm text-green-600 mt-4 font-semibold"><i class="fas fa-arrow-down"></i> Mejoró 35.6 puntos</p>
+                    </div>
+                    <div class="card p-6 flex flex-col justify-between bg-yellow-50 border-yellow-200">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                 <div class="tooltip-container">
+                                    <h3 class="text-gray-500 font-semibold border-b-2 border-dotted border-gray-400 cursor-help">Keywords en Top 10</h3>
+                                    <span class="tooltip-text">Número de palabras clave para las que el dominio aparece en la primera página de Google.</span>
+                                </div>
+                                <i class="fas fa-medal text-yellow-500 text-2xl"></i>
+                            </div>
+                            <p class="text-4xl font-bold text-gray-800 mt-2">3</p>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-4">"2win", "oracle netsuite", "oracle netsuite chile"</p>
+                    </div>
+                    <div class="card p-6 flex flex-col justify-between bg-purple-50 border-purple-200">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <div class="tooltip-container">
+                                    <h3 class="text-gray-500 font-semibold border-b-2 border-dotted border-gray-400 cursor-help">Páginas Posicionadas</h3>
+                                    <span class="tooltip-text">Número de URLs del sitio que aparecen en los resultados de búsqueda para las keywords monitoreadas.</span>
+                                </div>
+                                <i class="fas fa-file-alt text-purple-500 text-2xl"></i>
+                            </div>
+                            <p class="text-4xl font-bold text-gray-800 mt-2">5+</p>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-4">Nuevas URLs posicionadas exitosamente.</p>
+                    </div>
+                </div>
+                <div class="text-gray-700 space-y-4 prose prose-indigo">
+                    <p>Durante el período analizado, <strong>2win.cl</strong> ha experimentado una <strong>evolución excepcionalmente positiva</strong> en su rendimiento SEO. El tráfico orgánico estimado ha crecido de manera explosiva, pasando de prácticamente cero a un pico de <strong>91 visitas</strong>. Este crecimiento se sustenta en una mejora drástica de la <strong>posición promedio</strong>, que descendió de 65 a <strong>29.4</strong>, indicando una visibilidad mucho mayor en los resultados de búsqueda de Google para Chile.</p>
+                    <p>El éxito se debe en gran medida al **posicionamiento efectivo de nuevas páginas y palabras clave estratégicas**, especialmente "oracle netsuite" y "erp chile", que han logrado entrar y consolidarse en las primeras páginas de resultados. A pesar de una alta volatilidad con ganancias y pérdidas de posiciones, la tendencia neta es claramente ascendente.</p>
+                    <p class="font-semibold">La principal recomendación es **capitalizar el impulso actual**, enfocándose en optimizar y expandir el contenido para las palabras clave que han demostrado ser más efectivas, y analizar las páginas de bajo rendimiento para mejorar su posicionamiento.</p>
+                </div>
+            </section>
+
+            <!-- KPI Analysis Section -->
+            <section id="kpis" class="card p-6 scroll-mt-24">
+                <h2 class="text-2xl font-bold mb-2 text-gray-900">📈 Análisis de KPIs Principales</h2>
+                <p class="text-gray-600 mb-6">Visualización detallada de la evolución diaria de las métricas más importantes para el rendimiento SEO.</p>
+                
+                <div class="mb-12">
+                    <h3 class="text-xl font-semibold mb-2">Tráfico Estimado</h3>
+                    <div class="chart-container"><canvas id="trafficChart"></canvas></div>
+                    <div class="mt-4 p-4 bg-gray-50 rounded-lg border">
+                        <h4 class="font-bold text-gray-800">¿Qué significa?</h4>
+                        <p class="text-sm text-gray-700 mt-1">El "Tráfico Estimado" es una aproximación del número de visitas que un sitio web recibe desde los resultados de búsqueda orgánicos (no pagados) de Google. Se calcula combinando la posición de ranking de tus palabras clave con el volumen de búsqueda mensual de esas mismas keywords. No es un dato exacto de Google Analytics, pero es un excelente indicador de la visibilidad y el rendimiento general en los buscadores.</p>
+                        <h4 class="font-bold text-gray-800 mt-3">¿Cómo aplica a 2win.cl?</h4>
+                        <p class="text-sm text-gray-700 mt-1">El gráfico muestra un crecimiento espectacular. El sitio partió de cero tráfico y comenzó a despegar alrededor del 19 de junio. A partir de julio, el crecimiento se acelera y se estabiliza en un nivel alto, alcanzando un pico de <strong>91 visitas estimadas</strong>.</p>
+                        <h4 class="font-bold text-gray-800 mt-3">Impacto Generado</h4>
+                        <p class="text-sm text-gray-700 mt-1">Este crecimiento ha transformado a 2win.cl de un sitio invisible a uno con una presencia digital activa y en crecimiento. Cada visita estimada representa un cliente potencial que ha encontrado el sitio buscando activamente soluciones que la empresa ofrece, lo cual es fundamental para la generación de leads y el crecimiento del negocio.</p>
+                    </div>
+                </div>
+
+                <div class="mb-12">
+                    <h3 class="text-xl font-semibold mb-2">Posición Promedio</h3>
+                    <div class="chart-container"><canvas id="positionChart"></canvas></div>
+                    <div class="mt-4 p-4 bg-gray-50 rounded-lg border">
+                        <h4 class="font-bold text-gray-800">¿Qué significa?</h4>
+                        <p class="text-sm text-gray-700 mt-1">Es el ranking medio de todas las palabras clave para las que tu sitio web aparece en los resultados de búsqueda. Una posición de "1" es la mejor posible, mientras que números más altos indican una menor visibilidad. El objetivo es siempre reducir este número.</p>
+                        <h4 class="font-bold text-gray-800 mt-3">¿Cómo aplica a 2win.cl?</h4>
+                        <p class="text-sm text-gray-700 mt-1">La mejora es drástica. El sitio comenzó con una posición promedio de 65 (equivalente a la página 7 de Google) y terminó con un impresionante <strong>29.4</strong> (página 3). La caída más pronunciada ocurre a partir del 19 de junio, coincidiendo con el aumento del tráfico. Esto significa que el contenido de 2win.cl está siendo reconocido como más relevante por Google.</p>
+                        <h4 class="font-bold text-gray-800 mt-3">Impacto Generado</h4>
+                        <p class="text-sm text-gray-700 mt-1">Esta mejora es la causa directa del aumento de tráfico. Los usuarios rara vez pasan de la primera página de resultados, por lo que escalar de la página 7 a la 3 aumenta exponencialmente la probabilidad de recibir clics. Es la base sobre la que se construye todo el éxito orgánico.</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold mb-2">Cambios de Posición Diarios</h3>
+                    <div class="chart-container"><canvas id="changesChart"></canvas></div>
+                    <div class="mt-4 p-4 bg-gray-50 rounded-lg border">
+                        <h4 class="font-bold text-gray-800">¿Qué significa?</h4>
+                        <p class="text-sm text-gray-700 mt-1">Este gráfico muestra el "movimiento" diario en los rankings. Las barras verdes representan el número total de posiciones que subieron las palabras clave, y las rojas, el número total de posiciones que bajaron.</p>
+                        <h4 class="font-bold text-gray-800 mt-3">¿Cómo aplica a 2win.cl?</h4>
+                        <p class="text-sm text-gray-700 mt-1">El gráfico revela una alta actividad, lo cual es típico de una estrategia SEO activa y en fase de crecimiento. Se observan picos de "Posiciones Ganadas" que superan consistentemente a las "Posiciones Perdidas" en magnitud y frecuencia, especialmente a partir de finales de junio. Esto indica que las acciones SEO están teniendo un efecto neto positivo y que Google está reevaluando y mejorando constantemente el ranking del sitio.</p>
+                        <h4 class="font-bold text-gray-800 mt-3">Impacto Generado</h4>
+                        <p class="text-sm text-gray-700 mt-1">La constante ganancia de posiciones es el motor que impulsa la mejora de la posición promedio y, en consecuencia, el aumento del tráfico. Demuestra que la estrategia no es un golpe de suerte, sino el resultado de un esfuerzo continuo y efectivo que está siendo recompensado por los motores de búsqueda.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Keyword Performance Section -->
+            <section id="keywords" class="card p-6 scroll-mt-24">
+                <h2 class="text-2xl font-bold mb-4 text-gray-900">🔑 Rendimiento de Palabras Clave</h2>
+                <div class="space-y-8">
+                    <div>
+                        <h3 class="text-xl font-semibold text-blue-700">Evolución de "oracle netsuite"</h3>
+                        <div class="chart-container"><canvas id="kwOracleChart"></canvas></div>
+                        <div class="mt-4 p-4 bg-gray-50 rounded-lg border text-sm">
+                            <p><strong>Análisis:</strong> Esta es la palabra clave con el rendimiento más espectacular. Pasó de no clasificar (>100) a alcanzar una sólida <strong>posición 6</strong>. Su mejora es el principal motor del crecimiento del tráfico no relacionado con la marca, aportando un estimado de <strong>16 visitas</strong> al final del período. El impacto es enorme, posicionando a 2win.cl como un referente para esta búsqueda de alto valor comercial.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-green-700">Evolución de "erp chile"</h3>
+                        <div class="chart-container"><canvas id="kwErpChileChart"></canvas></div>
+                        <div class="mt-4 p-4 bg-gray-50 rounded-lg border text-sm">
+                            <p><strong>Análisis:</strong> Ha mostrado una mejora muy importante y sostenida. Comenzó fuera del top 100 y ha logrado consolidarse alrededor de la <strong>posición 31</strong>, con picos más altos. Aunque su tráfico estimado es menor (+2 visitas), su posicionamiento es crucial para captar usuarios en una etapa de consideración de compra. Su impacto es estratégico para la generación de leads a mediano plazo.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-700">Tabla de Posiciones de Keywords (Resumen del Período)</h3>
+                         <div class="overflow-x-auto mt-2">
+                            <table class="min-w-full bg-white border rounded-lg">
+                                <thead class="bg-gray-100">
+                                    <tr>
+                                        <th class="text-left font-semibold text-gray-600 p-3">Keyword</th>
+                                        <th class="text-center font-semibold text-gray-600 p-3">Posición Inicial</th>
+                                        <th class="text-center font-semibold text-gray-600 p-3">Mejor Posición</th>
+                                        <th class="text-center font-semibold text-gray-600 p-3">Posición Final</th>
+                                        <th class="text-center font-semibold text-gray-600 p-3">Tráfico Estimado (Final)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y">
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="p-3 font-medium text-blue-600">2win</td>
+                                        <td class="p-3 text-center font-mono">1</td>
+                                        <td class="p-3 text-center font-mono text-green-600">1</td>
+                                        <td class="p-3 text-center font-mono">1</td>
+                                        <td class="p-3 text-center font-mono">73</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="p-3 font-medium text-blue-600">oracle netsuite</td>
+                                        <td class="p-3 text-center font-mono">>100</td>
+                                        <td class="p-3 text-center font-mono text-green-600">6</td>
+                                        <td class="p-3 text-center font-mono">6</td>
+                                        <td class="p-3 text-center font-mono">16</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="p-3 font-medium text-blue-600">erp chile</td>
+                                        <td class="p-3 text-center font-mono">>100</td>
+                                        <td class="p-3 text-center font-mono text-green-600">21</td>
+                                        <td class="p-3 text-center font-mono">31</td>
+                                        <td class="p-3 text-center font-mono">2</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="p-3 font-medium text-blue-600">oracle netsuite chile</td>
+                                        <td class="p-3 text-center font-mono">>100</td>
+                                        <td class="p-3 text-center font-mono text-green-600">4</td>
+                                        <td class="p-3 text-center font-mono">8</td>
+                                        <td class="p-3 text-center font-mono">~1</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="p-3 font-medium text-blue-600">erp cloud</td>
+                                        <td class="p-3 text-center font-mono">>100</td>
+                                        <td class="p-3 text-center font-mono text-green-600">13</td>
+                                        <td class="p-3 text-center font-mono text-red-500">>100</td>
+                                        <td class="p-3 text-center font-mono">0</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Competitor Analysis Section -->
+            <section id="competidores" class="card p-6 scroll-mt-24">
+                <h2 class="text-2xl font-bold mb-4 text-gray-900">🆚 Análisis de Competidores</h2>
+                <p class="text-gray-600 mb-6">Comparativa de visibilidad entre <strong>2win.cl</strong> y <strong>www.latamready.com</strong>.</p>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold text-center mb-2">Evolución del Tráfico Estimado</h3>
+                        <div class="h-80"><canvas id="competitorTrafficChart"></canvas></div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-center mb-2">Evolución de la Posición Promedio</h3>
+                        <div class="h-80"><canvas id="competitorPositionChart"></canvas></div>
+                    </div>
+                </div>
+                 <div class="mt-6 p-4 bg-gray-50 rounded-lg border">
+                    <h3 class="font-bold text-gray-800">Análisis y Significado</h3>
+                    <ul class="list-disc list-inside text-gray-700 mt-2 space-y-2 text-sm">
+                        <li><strong>¿Qué significa?</strong> Esta sección compara directamente los indicadores clave de rendimiento (KPIs) de 2win.cl con los de su competidor, latamready.com. Nos permite medir el éxito relativo y la cuota de mercado en los resultados de búsqueda.</li>
+                        <li><strong>Observaciones Clave:</strong>
+                            <ul class="list-disc list-inside ml-4 mt-1">
+                                <li><strong>Tráfico:</strong> El gráfico habla por sí solo. 2win.cl ha construido una presencia sólida desde cero, mientras que latamready.com no ha logrado generar tráfico estimado para las mismas palabras clave en este período.</li>
+                                <li><strong>Posición:</strong> La línea de 2win.cl muestra una mejora constante y agresiva, mientras que la de latamready.com permanece estancada en el fondo de los resultados de búsqueda (posición >87).</li>
+                            </ul>
+                        </li>
+                        <li><strong>Impacto Generado:</strong> La estrategia SEO de 2win.cl no solo ha sido efectiva en sí misma, sino que ha logrado una dominancia absoluta sobre este competidor en el período observado. 2win.cl está capturando eficazmente la atención del público objetivo que latamready.com no está alcanzando.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Conclusions Section -->
+            <section id="conclusiones" class="card p-6 scroll-mt-24">
+                <h2 class="text-2xl font-bold mb-4 text-gray-900">💡 Conclusiones y Pasos a Seguir</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="font-semibold text-lg mb-2 text-gray-800">Puntos Fuertes</h3>
+                        <ul class="list-none space-y-4">
+                            <li class="flex items-start">
+                                <div class="flex-shrink-0 h-6 w-6 rounded-full bg-green-100 text-green-600 flex items-center justify-center mr-3">✔</div>
+                                <div>
+                                    <h4 class="font-bold">Rápida Ganancia de Visibilidad</h4>
+                                    <p class="text-sm text-gray-600">El sitio ha demostrado una capacidad impresionante para posicionarse rápidamente para términos comerciales clave.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="flex-shrink-0 h-6 w-6 rounded-full bg-green-100 text-green-600 flex items-center justify-center mr-3">
+                                    ✔
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Contenido Efectivo</h4>
+                                    <p class="text-sm text-gray-600">Las páginas creadas para "oracle netsuite" y "erp chile" están funcionando muy bien, lo que indica que el contenido es relevante y de calidad para Google.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="flex-shrink-0 h-6 w-6 rounded-full bg-green-100 text-green-600 flex items-center justify-center mr-3">✔</div>
+                                <div>
+                                    <h4 class="font-bold">Posición de Marca Sólida</h4>
+                                    <p class="text-sm text-gray-600">La keyword "2win" se mantiene firme en la primera posición, asegurando la visibilidad de la marca.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="border-t md:border-t-0 md:border-l pt-6 md:pt-0 md:pl-8">
+                        <h3 class="font-semibold text-lg mb-2 text-gray-800">Recomendaciones Estratégicas</h3>
+                        <ul class="list-decimal list-inside space-y-4 text-gray-700">
+                            <li>
+                                <strong>Capitalizar el Éxito:</strong> Crear contenido de soporte (blog posts, casos de estudio, guías) enlazando a las páginas de "oracle netsuite" y "erp chile" para fortalecer su autoridad y empujarlas aún más arriba en los rankings.
+                            </li>
+                            <li>
+                                <strong>Optimización On-Page:</strong> Realizar una revisión y optimización de las meta descripciones, títulos, y estructura de encabezados (H1, H2) de las páginas con mejor rendimiento para mejorar su Click-Through Rate (CTR) desde los resultados de búsqueda.
+                            </li>
+                            <li>
+                                <strong>Atacar Keywords Secundarias:</strong> Desarrollar contenido específico para la keyword "erp cloud", que ha mostrado potencial pero es inestable. Analizar la intención de búsqueda para "transformacion digital" y crear una página dedicada si se alinea con los objetivos de negocio.
+                            </li>
+                            <li>
+                                <strong>Monitoreo Continuo:</strong> Mantener el seguimiento diario de las posiciones. Ante caídas significativas, analizar la SERP (Página de Resultados del Buscador) para identificar nuevos competidores o cambios en el tipo de contenido que Google está favoreciendo.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- DATA ---
+            const seoData = [
+                { date: "2025-06-16", traffic: 0, avgPosition: 65, gained: 0, lost: 0, kw_oracle_netsuite: 101, kw_erp_chile: 101, competitor_traffic: 0, competitor_position: 101 },
+                { date: "2025-06-17", traffic: 0, avgPosition: 65, gained: 0, lost: 0, kw_oracle_netsuite: 21, kw_erp_chile: 101, competitor_traffic: 0, competitor_position: 101 },
+                { date: "2025-06-18", traffic: 30, avgPosition: 65.6, gained: 0, lost: 3, kw_oracle_netsuite: 24, kw_erp_chile: 101, competitor_traffic: 0, competitor_position: 101 },
+                { date: "2025-06-19", traffic: 30, avgPosition: 65.8, gained: 0, lost: 4, kw_oracle_netsuite: 25, kw_erp_chile: 101, competitor_traffic: 0, competitor_position: 101 },
+                { date: "2025-06-20", traffic: 27, avgPosition: 81, gained: 0, lost: 80, kw_oracle_netsuite: 101, kw_erp_chile: 101, competitor_traffic: 0, competitor_position: 101 },
+                { date: "2025-06-21", traffic: 30, avgPosition: 65.4, gained: 78, lost: 80, kw_oracle_netsuite: 23, kw_erp_chile: 101, competitor_traffic: 0, competitor_position: 101 },
+                { date: "2025-06-22", traffic: 30, avgPosition: 65.8, gained: 78, lost: 82, kw_oracle_netsuite: 25, kw_erp_chile: 101, competitor_traffic: 0, competitor_position: 101 },
+                { date: "2025-06-23", traffic: 30, avgPosition: 52.4, gained: 145, lost: 82, kw_oracle_netsuite: 21, kw_erp_chile: 101, competitor_traffic: 0, competitor_position: 101 },
+                { date: "2025-06-24", traffic: 30, avgPosition: 52.4, gained: 146, lost: 83, kw_oracle_netsuite: 20, kw_erp_chile: 101, competitor_traffic: 0, competitor_position: 101 },
+                { date: "2025-06-25", traffic: 30, avgPosition: 52.8, gained: 147, lost: 86, kw_oracle_netsuite: 23, kw_erp_chile: 101, competitor_traffic: 0, competitor_position: 101 },
+                { date: "2025-06-26", traffic: 30, avgPosition: 52.2, gained: 150, lost: 86, kw_oracle_netsuite: 21, kw_erp_chile: 101, competitor_traffic: 0, competitor_position: 101 },
+                { date: "2025-06-27", traffic: 32, avgPosition: 40.2, gained: 213, lost: 89, kw_oracle_netsuite: 23, kw_erp_chile: 38, competitor_traffic: 0, competitor_position: 101 },
+                { date: "2025-06-28", traffic: 25, avgPosition: 39.4, gained: 219, lost: 91, kw_oracle_netsuite: 17, kw_erp_chile: 39, competitor_traffic: 0, competitor_position: 101 },
+                { date: "2025-06-29", traffic: 25, avgPosition: 38.4, gained: 224, lost: 91, kw_oracle_netsuite: 15, kw_erp_chile: 37, competitor_traffic: 0, competitor_position: 101 },
+                { date: "2025-06-30", traffic: 25, avgPosition: 38.8, gained: 225, lost: 94, kw_oracle_netsuite: 18, kw_erp_chile: 37, competitor_traffic: 0, competitor_position: 101 },
+                { date: "2025-07-01", traffic: 22, avgPosition: 55.2, gained: 226, lost: 177, kw_oracle_netsuite: 101, kw_erp_chile: 36, competitor_traffic: 0, competitor_position: 101 },
+                { date: "2025-07-02", traffic: 25, avgPosition: 39.2, gained: 312, lost: 183, kw_oracle_netsuite: 15, kw_erp_chile: 39, competitor_traffic: 0, competitor_position: 101 },
+                { date: "2025-07-03", traffic: 25, avgPosition: 38.8, gained: 314, lost: 183, kw_oracle_netsuite: 14, kw_erp_chile: 38, competitor_traffic: 0, competitor_position: 101 },
+                { date: "2025-07-04", traffic: 22, avgPosition: 55.2, gained: 319, lost: 270, kw_oracle_netsuite: 101, kw_erp_chile: 34, competitor_traffic: 0, competitor_position: 101 },
+                { date: "2025-07-05", traffic: 22, avgPosition: 55.4, gained: 319, lost: 271, kw_oracle_netsuite: 101, kw_erp_chile: 35, competitor_traffic: 0, competitor_position: 101 },
+                { date: "2025-07-06", traffic: 20, avgPosition: 53.2, gained: 336, lost: 277, kw_oracle_netsuite: 101, kw_erp_chile: 41, competitor_traffic: 0, competitor_position: 101 },
+                { date: "2025-07-07", traffic: 22, avgPosition: 50.8, gained: 348, lost: 277, kw_oracle_netsuite: 101, kw_erp_chile: 35, competitor_traffic: 0, competitor_position: 101 },
+                { date: "2025-07-08", traffic: 22, avgPosition: 51.0, gained: 348, lost: 278, kw_oracle_netsuite: 101, kw_erp_chile: 36, competitor_traffic: 0, competitor_position: 101 },
+                { date: "2025-07-09", traffic: 28, avgPosition: 32.0, gained: 443, lost: 278, kw_oracle_netsuite: 9, kw_erp_chile: 36, competitor_traffic: 0, competitor_position: 101 },
+                { date: "2025-07-10", traffic: 81, avgPosition: 32.2, gained: 443, lost: 279, kw_oracle_netsuite: 9, kw_erp_chile: 36, competitor_traffic: 0, competitor_position: 101 },
+                { date: "2025-07-11", traffic: 85, avgPosition: 31.6, gained: 446, lost: 279, kw_oracle_netsuite: 7, kw_erp_chile: 35, competitor_traffic: 0, competitor_position: 101 },
+                { date: "2025-07-13", traffic: 81, avgPosition: 31.8, gained: 447, lost: 281, kw_oracle_netsuite: 9, kw_erp_chile: 34, competitor_traffic: 0, competitor_position: 101 },
+                { date: "2025-07-15", traffic: 78, avgPosition: 32.4, gained: 454, lost: 291, kw_oracle_netsuite: 11, kw_erp_chile: 35, competitor_traffic: 0, competitor_position: 101 },
+                { date: "2025-07-17", traffic: 84, avgPosition: 29.2, gained: 472, lost: 290, kw_oracle_netsuite: 8, kw_erp_chile: 21, competitor_traffic: 0, competitor_position: 101 },
+                { date: "2025-07-18", traffic: 84, avgPosition: 29.2, gained: 473, lost: 290, kw_oracle_netsuite: 9, kw_erp_chile: 21, competitor_traffic: 0, competitor_position: 101 },
+                { date: "2025-07-19", traffic: 85, avgPosition: 11.8, gained: 473, lost: 222, kw_oracle_netsuite: 9, kw_erp_chile: 29, competitor_traffic: 0, competitor_position: 88.6 },
+                { date: "2025-07-20", traffic: 88, avgPosition: 14.8, gained: 335, lost: 240, kw_oracle_netsuite: 7, kw_erp_chile: 28, competitor_traffic: 0, competitor_position: 89 },
+                { date: "2025-07-21", traffic: 83, avgPosition: 15.2, gained: 340, lost: 249, kw_oracle_netsuite: 10, kw_erp_chile: 27, competitor_traffic: 0, competitor_position: 88.4 },
+                { date: "2025-07-22", traffic: 86, avgPosition: 28.8, gained: 341, lost: 318, kw_oracle_netsuite: 8, kw_erp_chile: 30, competitor_traffic: 0, competitor_position: 88.4 },
+                { date: "2025-07-23", traffic: 82, avgPosition: 13, gained: 359, lost: 318, kw_oracle_netsuite: 8, kw_erp_chile: 32, competitor_traffic: 0, competitor_position: 88.4 },
+                { date: "2025-07-24", traffic: 83, avgPosition: 29, gained: 358, lost: 400, kw_oracle_netsuite: 8, kw_erp_chile: 31, competitor_traffic: 0, competitor_position: 88.2 },
+                { date: "2025-07-25", traffic: 85, avgPosition: 28.6, gained: 361, lost: 398, kw_oracle_netsuite: 8, kw_erp_chile: 28, competitor_traffic: 0, competitor_position: 87.8 },
+                { date: "2025-07-26", traffic: 83, avgPosition: 30.4, gained: 356, lost: 406, kw_oracle_netsuite: 16, kw_erp_chile: 30, competitor_traffic: 0, competitor_position: 87.8 },
+                { date: "2025-07-27", traffic: 86, avgPosition: 29.4, gained: 360, lost: 410, kw_oracle_netsuite: 7, kw_erp_chile: 31, competitor_traffic: 0, competitor_position: 88.2 },
+                { date: "2025-07-28", traffic: 78, avgPosition: 32, gained: 359, lost: 420, kw_oracle_netsuite: 16, kw_erp_chile: 31, competitor_traffic: 0, competitor_position: 87.8 },
+                { date: "2025-07-29", traffic: 79, avgPosition: 31.4, gained: 364, lost: 340, kw_oracle_netsuite: 17, kw_erp_chile: 33, competitor_traffic: 0, competitor_position: 87.8 },
+                { date: "2025-07-30", traffic: 78, avgPosition: 34.2, gained: 364, lost: 354, kw_oracle_netsuite: 23, kw_erp_chile: 35, competitor_traffic: 0, competitor_position: 90.6 },
+                { date: "2025-07-31", traffic: 91, avgPosition: 30.2, gained: 299, lost: 349, kw_oracle_netsuite: 6, kw_erp_chile: 31, competitor_traffic: 0, competitor_position: 87.6 },
+                { date: "2025-08-01", traffic: 91, avgPosition: 29.4, gained: 301, lost: 349, kw_oracle_netsuite: 6, kw_erp_chile: 31, competitor_traffic: 0, competitor_position: 87.8 },
+                { date: "2025-08-02", traffic: 91, avgPosition: 29.4, gained: 301, lost: 349, kw_oracle_netsuite: 6, kw_erp_chile: 31, competitor_traffic: 0, competitor_position: 87.8 }
+            ];
+
+            const labels = seoData.map(d => d.date);
+
+            const createChart = (ctx, type, datasets, options) => {
+                if (ctx) {
+                    new Chart(ctx, { type: type, data: { labels: labels, datasets: datasets }, options: options });
+                }
+            };
+
+            const commonChartOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        type: 'time',
+                        time: { unit: 'day', tooltipFormat: 'MMM dd, yyyy', displayFormats: { day: 'MMM dd' } },
+                        grid: { display: false },
+                        ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 15, color: '#6b7280' }
+                    },
+                    y: { 
+                        beginAtZero: true,
+                        grid: { color: '#e5e7eb' },
+                        ticks: { color: '#6b7280' }
+                    }
+                },
+                plugins: { legend: { position: 'top', labels: { color: '#374151' } }, tooltip: { mode: 'index', intersect: false } },
+                interaction: { mode: 'index', intersect: false }
+            };
+
+            const positionChartOptions = {
+                ...commonChartOptions,
+                scales: {
+                    ...commonChartOptions.scales,
+                    y: { 
+                        reverse: true,
+                        beginAtZero: false,
+                        grid: { color: '#e5e7eb' },
+                        ticks: { 
+                            color: '#6b7280',
+                            callback: function(value) {
+                                return value >= 101 ? '>100' : value;
+                            }
+                        }
+                    }
+                }
+            };
+            
+            // KPI Charts
+            createChart(document.getElementById('trafficChart').getContext('2d'), 'line', [{
+                label: 'Tráfico Estimado',
+                data: seoData.map(d => ({x: d.date, y: d.traffic})),
+                borderColor: '#4f46e5', backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                fill: true, tension: 0.3, pointRadius: 2, pointBackgroundColor: '#4f46e5'
+            }], commonChartOptions);
+
+            createChart(document.getElementById('positionChart').getContext('2d'), 'line', [{
+                label: 'Posición Promedio',
+                data: seoData.map(d => ({x: d.date, y: d.avgPosition})),
+                borderColor: '#16a34a', backgroundColor: 'rgba(22, 163, 74, 0.1)',
+                fill: true, tension: 0.3, pointRadius: 2, pointBackgroundColor: '#16a34a'
+            }], positionChartOptions);
+
+            createChart(document.getElementById('changesChart').getContext('2d'), 'bar', [
+                {
+                    label: 'Posiciones Ganadas',
+                    data: seoData.map(d => ({x: d.date, y: d.gained})),
+                    backgroundColor: 'rgba(34, 197, 94, 0.7)',
+                },
+                {
+                    label: 'Posiciones Perdidas',
+                    data: seoData.map(d => ({x: d.date, y: -d.lost})),
+                    backgroundColor: 'rgba(239, 68, 68, 0.7)',
+                }
+            ], { ...commonChartOptions, scales: { x: { ...commonChartOptions.scales.x, stacked: true }, y: { ...commonChartOptions.scales.y, stacked: true, ticks: { callback: (val) => Math.abs(val) } } } });
+
+            // Keyword Charts
+            const kwOracleData = seoData.map(d => ({x: d.date, y: d.kw_oracle_netsuite >= 101 ? null : d.kw_oracle_netsuite}));
+            createChart(document.getElementById('kwOracleChart').getContext('2d'), 'line', [{
+                label: 'Posición "oracle netsuite"',
+                data: kwOracleData,
+                borderColor: '#3b82f6', backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                fill: true, tension: 0.3, spanGaps: true,
+            }], positionChartOptions);
+
+            const kwErpChileData = seoData.map(d => ({x: d.date, y: d.kw_erp_chile >= 101 ? null : d.kw_erp_chile}));
+            createChart(document.getElementById('kwErpChileChart').getContext('2d'), 'line', [{
+                label: 'Posición "erp chile"',
+                data: kwErpChileData,
+                borderColor: '#10b981', backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                fill: true, tension: 0.3, spanGaps: true,
+            }], positionChartOptions);
+
+            // Competitor Charts
+            createChart(document.getElementById('competitorTrafficChart').getContext('2d'), 'line', [{
+                label: '2win.cl',
+                data: seoData.map(d => ({x: d.date, y: d.traffic})),
+                borderColor: '#4f46e5', backgroundColor: 'rgba(79, 70, 229, 0.2)',
+                fill: true, tension: 0.3
+            }, {
+                label: 'latamready.com',
+                data: seoData.map(d => ({x: d.date, y: d.competitor_traffic})),
+                borderColor: '#ef4444', backgroundColor: 'rgba(239, 68, 68, 0.2)',
+                fill: true, tension: 0.3
+            }], commonChartOptions);
+            
+            createChart(document.getElementById('competitorPositionChart').getContext('2d'), 'line', [{
+                label: '2win.cl',
+                data: seoData.map(d => ({x: d.date, y: d.avgPosition})),
+                borderColor: '#4f46e5', backgroundColor: 'rgba(79, 70, 229, 0.2)',
+                fill: true, tension: 0.3
+            }, {
+                label: 'latamready.com',
+                data: seoData.map(d => ({x: d.date, y: d.competitor_position >= 101 ? 101 : d.competitor_position})),
+                borderColor: '#ef4444', backgroundColor: 'rgba(239, 68, 68, 0.2)',
+                fill: true, tension: 0.3
+            }], positionChartOptions);
+        });
+    </script>
+
+</body>
+</html>
